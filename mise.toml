@@ -97,7 +97,7 @@ KONTO_TODAY=2026-10-15 XDG_DOWNLOAD_DIR="$dir/downloads" go run ./cmd/konto --fi
 # demo from /tmp/konto-demo, a fixed path, so the tab bar shows no user's home directory.
 [tasks.screenshots]
 description = "Render the README screenshots (docs/screenshots/*.png) from the demo ledger with VHS"
-tools = { vhs = "0.12.1", ttyd = "1.7.7" }
+tools = { vhs = "2.0.0", ttyd = "1.7.7" }
 run = '''
 set -e
 rm -rf /tmp/konto-demo && cp -r demo /tmp/konto-demo
