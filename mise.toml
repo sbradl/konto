@@ -8,7 +8,7 @@ hledger       = "1.52.4"   # hard runtime dep, spec requires >= 1.32; startup pr
 gitleaks      = "8.30.1"
 trivy         = "0.77.0"
 # the registry's aqua entry looks for an asset opengrep no longer publishes; linux x86-64 only
-"github:opengrep/opengrep" = { version = "2.1.0", asset_pattern = "opengrep_linux_x86", bin = "opengrep" }
+"github:opengrep/opengrep" = { version = "2.2.0", asset_pattern = "opengrep_linux_x86", bin = "opengrep" }
 gh = "latest"
 
 [hooks]
