@@ -166,12 +166,26 @@ func (s Staged) transactions(closing domain.Amount) []domain.NewTransaction {
 			own.Amount, own.Assertion = row.Amount, domain.MultiAmount{closing}
 		}
 		transactions = append(transactions, domain.NewTransaction{
-			Date: row.Date, Description: row.Description, Comment: row.Purpose,
+			Date: row.Date, Description: row.Description, Comment: untagged(row.Purpose),
 			Postings: []domain.NewPosting{row.counterPosting(), own},
 		})
 	}
 
 	return transactions
+}
+
+// untagged is the bank's purpose text as a comment hledger reads no tags in: it takes a word right before a
+// colon ("Referenz: …", "IBAN:DE…") as a tag name, so every such colon gets a space before it.
+func untagged(purpose string) string {
+	text := make([]rune, 0, len(purpose))
+	for _, r := range purpose {
+		if r == ':' && len(text) > 0 && text[len(text)-1] != ' ' {
+			text = append(text, ' ')
+		}
+		text = append(text, r)
+	}
+
+	return string(text)
 }
 
 // counterPosting is the row's posting to its category or transfer account, tagged with the rule that chose it.

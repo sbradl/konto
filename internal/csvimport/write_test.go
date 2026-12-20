@@ -279,6 +279,24 @@ func TestPlanForANewAccountOpensItsBalanceTheDayBeforeTheOldestRow(t *testing.T)
 	}
 }
 
+func TestThePurposeIsWrittenWithoutColonsHledgerWouldReadAsTags(t *testing.T) {
+	staged := Staged{
+		NewAccount: true, Named: "assets:holiday", IBAN: "DE00000000000000000003", Format: FormatPostbank,
+		Zero: eur(0), Closing: "12,34",
+		Rows: []Row{{
+			Date: day("2026-09-15"), Description: "Rundfunk", Purpose: ":Referenz: X IBAN:DE1 T17:31 ok :", Amount: eur(1234),
+			Target: "income:interest", RuleID: "6",
+		}},
+		NewAccounts: []string{"income:interest"},
+	}
+
+	text := strings.Join(planned(t, staged).Preview, "\n")
+
+	if want := "2026-09-15 Rundfunk  ; :Referenz : X IBAN :DE1 T17 :31 ok :\n"; !strings.Contains(text, want) {
+		t.Errorf("preview lacks %q:\n%s", want, text)
+	}
+}
+
 func TestWithNameChecksTheLeafAndTheKindOfAccount(t *testing.T) {
 	staged := stagedRows()
 	staged.NewAccounts = []string{"expenses:cafe"}
