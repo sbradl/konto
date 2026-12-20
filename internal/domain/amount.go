@@ -171,7 +171,7 @@ func (m MultiAmount) Format() string {
 		return DefaultAmount("EUR").Format()
 	}
 
-	text := m[0].Format()
+	text := m[0].Format() //nolint:gosec // G602 false positive: len(m) == 0 returned above
 	if extra := m.ExtraCount(); extra > 0 {
 		text += " + " + strconv.Itoa(extra) + " cur"
 	}

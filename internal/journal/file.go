@@ -27,7 +27,7 @@ func skeleton() string {
 }
 
 const (
-	dirMode  = 0o755
+	dirMode  = 0o750
 	fileMode = 0o644
 )
 

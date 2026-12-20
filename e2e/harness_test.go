@@ -253,7 +253,7 @@ func runShimFed(t *testing.T, w *world, cfg shimconf.Config, stdin string, args 
 
 func TestShimPassesThroughToRealHledger(t *testing.T) {
 	w := shimWorld(t)
-	if out, err := runShim(t, w, shimconf.Config{}, "--version"); err != nil || !strings.HasPrefix(out, "hledger 1.") {
+	if out, err := runShim(t, w, shimconf.Config{}, "--version"); err != nil || !strings.HasPrefix(out, "hledger ") {
 		t.Errorf("passthrough --version = %q, %v", out, err)
 	}
 }

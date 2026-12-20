@@ -1,6 +1,6 @@
 [tools]
 go            = "1.27.5"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 gotestsum     = "1.13.0"
 hledger       = "1.52.4"   # hard runtime dep, spec requires >= 1.32; startup preflight also checks
 "go:github.com/go-gremlins/gremlins/cmd/gremlins" = "0.6.0"
@@ -74,6 +74,8 @@ run = "trivy fs --scanners vuln,misconfig,secret --exit-code 1 --quiet ."
 # (file-level copyleft), allowed: it reaches only the e2e harness through godog, never the shipped binary.
 [tasks.licenses]
 description = "License compatibility of the dependencies (trivy)"
+# Two trivy runs at once clash over their temp folder ("unable to create temporary directory"); run after trivy.
+wait_for = ["trivy"]
 run = "trivy fs --scanners license --severity UNKNOWN,HIGH,CRITICAL --exit-code 1 --quiet ."
 
 [tasks.sast]
