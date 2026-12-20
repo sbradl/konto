@@ -119,7 +119,7 @@ var charmV2 = []string{
 var e2eDeps = []string{
 	"github.com/cucumber/godog",
 	"github.com/creack/pty",
-	"github.com/charmbracelet/x/vt",
+	"charm.land/cvt",
 	"github.com/charmbracelet/x/ansi",
 }
 
@@ -567,9 +567,9 @@ func TestRules(t *testing.T) {
 		{"use case must not import charm", "internal/periodic", "a.go", imports("periodic", "charm.land/lipgloss/v2"), "use case must not import charm.land/lipgloss/v2"},
 		{"charm v1 paths rejected", "internal/ui", "a.go", imports("ui", "github.com/charmbracelet/bubbletea"), "third-party import github.com/charmbracelet/bubbletea not allowed"},
 		{"no other third-party modules", "internal/domain", "a.go", imports("domain", "github.com/shopspring/decimal"), "third-party import github.com/shopspring/decimal not allowed"},
-		{"e2e harness toolkit", "e2e", "a_test.go", imports("e2e", "github.com/cucumber/godog", "github.com/creack/pty", "github.com/charmbracelet/x/vt", "os/exec"), ""},
+		{"e2e harness toolkit", "e2e", "a_test.go", imports("e2e", "github.com/cucumber/godog", "github.com/creack/pty", "charm.land/cvt", "os/exec"), ""},
 		{"e2e is a black box", "e2e", "a_test.go", imports("e2e", k("internal/domain")), "e2e harness must not import internal/domain"},
-		{"e2e toolkit stays in e2e", "internal/ui", "a.go", imports("ui", "github.com/charmbracelet/x/vt"), "third-party import github.com/charmbracelet/x/vt not allowed in ui root"},
+		{"e2e toolkit stays in e2e", "internal/ui", "a.go", imports("ui", "charm.land/cvt"), "third-party import charm.land/cvt not allowed in ui root"},
 		{"e2e must not use charm", "e2e", "a_test.go", imports("e2e", "charm.land/bubbletea/v2"), "e2e harness must not import charm.land/bubbletea/v2"},
 
 		// I/O and processes

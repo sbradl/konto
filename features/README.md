@@ -34,7 +34,7 @@ reading — confirm or change · `@needs-decision` two readings are plausible, b
 - `@wip` marks a scenario not built yet (none left). Building a slice = remove `@wip`
   from its scenarios, add any view-specific steps, make them pass.
 - Drives the **compiled binary** (built lazily from `cmd/konto`) in a PTY (default 120×40),
-  rendered through `charmbracelet/x/vt`; asserts on screen text, cell colour (ANSI index), exit
+  rendered through `charm.land/cvt`; asserts on screen text, cell colour (ANSI index), exit
   code, stderr, and the files on disk. The harness imports nothing of konto's (archtest).
 - One sandbox per scenario: temp dir with its own `HOME`, XDG dirs, download dir, journal
   (`LEDGER_FILE`), `KONTO_TODAY` (default 2026-09-30), `EDITOR` stub.

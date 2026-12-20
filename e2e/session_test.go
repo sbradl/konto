@@ -17,8 +17,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	vt "charm.land/cvt"
 	"github.com/charmbracelet/x/ansi"
-	"github.com/charmbracelet/x/vt"
 	"github.com/creack/pty"
 )
 
