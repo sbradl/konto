@@ -4,6 +4,7 @@ package e2e
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/cucumber/godog"
@@ -11,7 +12,7 @@ import (
 
 func (w *world) expectPanels(titles ...string) error {
 	for _, title := range titles {
-		if err := w.expectScreen(true, "╭─ "+title+" "); err != nil {
+		if err := w.expectScreenMatch(`[╭┏][─━] ` + regexp.QuoteMeta(title) + ` `); err != nil { // focused or not
 			return err
 		}
 	}

@@ -9,7 +9,7 @@ The Dashboard now has a **panel focus**:
 
 - `Tab` / `Shift+Tab` move it through Accounts → Upcoming → Recent and wrap, skipping panels the
   terminal has no room for; when the focused panel stops fitting the focus falls back to Accounts;
-- the focused panel's title carries a ` ◂` mark (`╭─ RECENT ◂`);
+- the focused panel is drawn in heavy lines (`┏━ ACTIVITY ━…┓`), the others in the rounded thin border (amended 2026-12-20: was a ` ◂` mark after the title, too hard to see);
 - the cursor keys drive the focused panel: the Accounts cursor as before, or scroll Upcoming and
   Recent a row or page at a time until their last entry shows. Their rows stay unselectable;
 - `c` / `o` still act on the selected account wherever the focus is;

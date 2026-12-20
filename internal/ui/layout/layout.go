@@ -68,27 +68,43 @@ func Columns(width, minWidth, maxCols int) int {
 // PanelChrome is the border rows or columns around a panel body.
 const PanelChrome = 2
 
+// border is the line set a panel is drawn with.
+type border struct{ topLeft, topRight, bottomLeft, bottomRight, horizontal, vertical string }
+
+func rounded() border { return border{"╭", "╮", "╰", "╯", "─", "│"} }
+
+func heavy() border { return border{"┏", "┓", "┗", "┛", "━", "┃"} }
+
 // Panel draws body in a rounded border w×h cells in all, the title inset two cells.
 // Body lines wider than the inside are cut off; missing lines are blank.
 func Panel(title string, w, h int, body string) string {
+	return rounded().panel(title, w, h, body)
+}
+
+// FocusedPanel is Panel drawn in heavy lines: the panel with the focus.
+func FocusedPanel(title string, w, h int, body string) string {
+	return heavy().panel(title, w, h, body)
+}
+
+func (b border) panel(title string, w, h int, body string) string {
 	inner := max(0, w-PanelChrome)
 	lines := make([]string, 0, h)
-	lines = append(lines, panelTop(title, w))
-	lines = append(lines, panelRows(body, inner, h-PanelChrome)...)
-	lines = append(lines, "╰"+strings.Repeat("─", inner)+"╯")
+	lines = append(lines, b.top(title, w))
+	lines = append(lines, b.rows(body, inner, h-PanelChrome)...)
+	lines = append(lines, b.bottomLeft+strings.Repeat(b.horizontal, inner)+b.bottomRight)
 
 	return strings.Join(lines, "\n")
 }
 
-// panelTop is a panel's top border w cells wide, the title inset two cells.
-func panelTop(title string, w int) string {
-	top := "╭─ " + theme.PanelTitle.Render(title) + " "
+// top is a panel's top border w cells wide, the title inset two cells.
+func (b border) top(title string, w int) string {
+	top := b.topLeft + b.horizontal + " " + theme.PanelTitle.Render(title) + " "
 
-	return top + strings.Repeat("─", max(0, w-lipgloss.Width(top)-1)) + "╮"
+	return top + strings.Repeat(b.horizontal, max(0, w-lipgloss.Width(top)-1)) + b.topRight
 }
 
-// panelRows are count rows of body between the side borders, each fitted to inner cells; missing ones are blank.
-func panelRows(body string, inner, count int) []string {
+// rows are count rows of body between the side borders, each fitted to inner cells; missing ones are blank.
+func (b border) rows(body string, inner, count int) []string {
 	lines := strings.Split(body, "\n")
 	rows := make([]string, 0, max(0, count))
 	for i := range max(0, count) {
@@ -96,7 +112,7 @@ func panelRows(body string, inner, count int) []string {
 		if i < len(lines) {
 			line = lines[i]
 		}
-		rows = append(rows, "│"+Fit(line, inner)+"│")
+		rows = append(rows, b.vertical+Fit(line, inner)+b.vertical)
 	}
 
 	return rows

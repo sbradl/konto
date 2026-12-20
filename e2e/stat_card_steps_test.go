@@ -23,7 +23,7 @@ func (w *world) statCards() ([]statCard, error) {
 	if err != nil {
 		return nil, err
 	}
-	lines := s.screenLines()
+	lines := s.panelLines()
 	top := -1 // the row the panels start on, just under the tab bar and its rule
 	for y, line := range lines {
 		if strings.Contains(line, "╭─ ACCOUNTS ") {
@@ -44,7 +44,7 @@ func (w *world) statCards() ([]statCard, error) {
 		}
 
 		title, _, _ := strings.Cut(strings.TrimLeft(string(runes[x+3:]), " "), " ─")
-		if strings.TrimSuffix(title, " ◂") == "ACCOUNTS" { // the focus mark (ADR 0014)
+		if title == "ACCOUNTS" {
 			continue
 		}
 		cards = append(cards, statCard{

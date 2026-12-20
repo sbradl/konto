@@ -80,6 +80,15 @@ func TestPanelDrawsARoundedBorderWithTheTitleInsetTwoCells(t *testing.T) {
 	}
 }
 
+func TestFocusedPanelDrawsAHeavyBorder(t *testing.T) {
+	got := uitest.Plain(FocusedPanel("ACCOUNTS", 16, 4, "one"))
+
+	want := "┏━ ACCOUNTS ━━━┓\n┃one           ┃\n┃              ┃\n┗━━━━━━━━━━━━━━┛"
+	if got != want {
+		t.Errorf("panel =\n%s\nwant\n%s", got, want)
+	}
+}
+
 func TestPanelPadsMissingBodyLines(t *testing.T) {
 	got := strings.Split(Panel("X", 6, 5, "a"), "\n")
 

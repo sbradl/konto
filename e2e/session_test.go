@@ -278,6 +278,27 @@ func (s *session) cellText(x, y int) string {
 	return c.Content
 }
 
+// thinBorders draws the focused panel's heavy border (ADR 0014) as the rounded one, so a panel reads the same
+// focused or not.
+var (
+	thinBorders = strings.NewReplacer("┏", "╭", "┓", "╮", "┗", "╰", "┛", "╯", "┃", "│")
+	thinRules   = strings.NewReplacer("━", "─")
+)
+
+// panelLines are the screen's lines with every panel in the rounded border. Only a heavy top or bottom border
+// loses its ━: inside a panel ━ is Activity's today line.
+func (s *session) panelLines() []string {
+	lines := s.screenLines()
+	for y, line := range lines {
+		if strings.ContainsAny(line, "┏┗") {
+			line = thinRules.Replace(line)
+		}
+		lines[y] = thinBorders.Replace(line)
+	}
+
+	return lines
+}
+
 func (s *session) screenText() string {
 	return strings.Join(s.screenLines(), "\n")
 }

@@ -35,7 +35,7 @@ func (w *world) accountsPanel() ([]accountRow, error) {
 	}
 	var rows []accountRow
 	inside := false
-	for y, line := range s.screenLines() {
+	for y, line := range s.panelLines() {
 		switch {
 		case strings.HasPrefix(line, "╭─ ACCOUNTS "):
 			inside = true

@@ -66,7 +66,7 @@ func TestAccountsListsAssetsAndLiabilitiesOpenFirstThenClosedEachByName(t *testi
 func TestPanelHasTheAccountsTitleAndIsAsTallAsItsRows(t *testing.T) {
 	got := lines(loaded(40))
 
-	if want := len(listed()) + layout.PanelChrome; !strings.HasPrefix(got[0], "╭─ ACCOUNTS ") || len(got) != want {
+	if want := len(listed()) + layout.PanelChrome; !strings.HasPrefix(got[0], "┏━ ACCOUNTS ") || len(got) != want {
 		t.Errorf("panel has %d rows and starts %q, want %d rows from a titled border", len(got), got[0], want)
 	}
 }
@@ -106,7 +106,7 @@ func TestBalancesAreRightAligned(t *testing.T) {
 	got := lines(loaded(20))
 
 	for _, row := range got[1:8] {
-		if !strings.HasSuffix(strings.TrimRight(row, " │"), "EUR") && !strings.Contains(row, "closed") {
+		if !strings.HasSuffix(strings.TrimRight(row, " ┃"), "EUR") && !strings.Contains(row, "closed") {
 			t.Errorf("row %q does not end in a balance", row)
 		}
 	}
@@ -116,7 +116,7 @@ func TestBalancesAreRightAligned(t *testing.T) {
 		t.Errorf("checking row = %q", checking)
 	}
 
-	if !strings.HasSuffix(checking, "13.240,00 EUR │") {
+	if !strings.HasSuffix(checking, "13.240,00 EUR ┃") {
 		t.Errorf("balance should end one cell before the border: %q", checking)
 	}
 }
@@ -125,7 +125,7 @@ func TestSourceGlyphs(t *testing.T) {
 	got := lines(loaded(20))
 
 	for row, glyph := range map[int]string{1: "✎", 2: "↓", 3: "?", 5: "⇄", 6: "↓"} {
-		if !strings.HasPrefix(strings.TrimPrefix(got[row], "│"), " "+glyph+" ") {
+		if !strings.HasPrefix(strings.TrimPrefix(got[row], "┃"), " "+glyph+" ") {
 			t.Errorf("row %d = %q, want glyph %s", row, got[row], glyph)
 		}
 	}
@@ -258,7 +258,7 @@ func TestAMultiCommodityBalanceShowsTheExtraCount(t *testing.T) {
 func TestATinyPanelStillRendersARow(t *testing.T) {
 	got := lines(New().Resize(20, 3).WithAccounts(accounts()))
 
-	if len(got) != 3 || !strings.HasPrefix(got[1], "│") {
+	if len(got) != 3 || !strings.HasPrefix(got[1], "┃") {
 		t.Errorf("tiny panel = %q", got)
 	}
 }
@@ -335,7 +335,7 @@ func TestCardsSitRightOfTheAccountsPanelAndTheViewFillsTheHeight(t *testing.T) {
 		t.Errorf("view has %d rows, want 20", len(got))
 	}
 
-	if !strings.HasPrefix(got[0], "╭─ ACCOUNTS ") || !strings.Contains(got[0], "╮╭─ NET WORTH ") {
+	if !strings.HasPrefix(got[0], "┏━ ACCOUNTS ") || !strings.Contains(got[0], "┓╭─ NET WORTH ") {
 		t.Errorf("first row = %q, want the Accounts panel then the cards", got[0])
 	}
 	for _, line := range got {
@@ -344,7 +344,7 @@ func TestCardsSitRightOfTheAccountsPanelAndTheViewFillsTheHeight(t *testing.T) {
 		}
 	}
 
-	if !strings.HasPrefix(got[cardHeight], "│ ") || !strings.HasSuffix(got[cardHeight], "│"+strings.Repeat(" ", 120)) {
+	if !strings.HasPrefix(got[cardHeight], "┃ ") || !strings.HasSuffix(got[cardHeight], "┃"+strings.Repeat(" ", 120)) {
 		t.Errorf("row under the cards = %q, want the Accounts panel continuing beside blank room", got[cardHeight])
 	}
 
@@ -459,9 +459,9 @@ func panelRows(m Model, title string, column func([]rune) []rune) []string {
 	for _, full := range viewLines(m) {
 		line := string(column([]rune(full)))
 		switch {
-		case strings.Contains(line, "╭─ "+title+" "):
+		case strings.Contains(line, "╭─ "+title+" "), strings.Contains(line, "┏━ "+title+" "):
 			inside = true
-		case inside && strings.Contains(line, "╰"):
+		case inside && strings.ContainsAny(line, "╰┗"):
 			return rows
 		case inside:
 			rows = append(rows, line)
@@ -748,12 +748,12 @@ func press(m Model, keys ...string) Model {
 	return m
 }
 
-// focusedTitles are the panel titles that carry the focus mark.
+// focusedTitles are the panel titles drawn in the heavy focused border.
 func focusedTitles(m Model) []string {
 	var titles []string
 	for _, line := range viewLines(m) {
 		for _, title := range []string{"ACCOUNTS", "ACTIVITY"} {
-			if strings.Contains(line, "╭─ "+title+" ◂") {
+			if strings.Contains(line, "┏━ "+title+" ━") {
 				titles = append(titles, title)
 			}
 		}

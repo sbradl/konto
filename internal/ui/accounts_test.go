@@ -133,7 +133,7 @@ func TestAccountsPanelFillsTheContentArea(t *testing.T) {
 	model := started(t, fakeLoader{ledger: accountsLedger()})
 
 	lines := screenLines(model)
-	if !strings.HasPrefix(lines[2], "╭─ ACCOUNTS ") || !strings.HasPrefix(lines[len(lines)-2], "╰") {
+	if !strings.HasPrefix(lines[2], "┏━ ACCOUNTS ") || !strings.HasPrefix(lines[len(lines)-2], "╰") {
 		t.Errorf("the panel should run from the rule to the status bar:\n%s", strings.Join(lines, "\n"))
 	}
 }

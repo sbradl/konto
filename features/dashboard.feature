@@ -223,13 +223,13 @@ Feature: Dashboard
   Rule: Panel focus
 
     Scenario: Tab moves the focus between Accounts and Activity
-      Then I see "╭─ ACCOUNTS ◂"
+      Then I see "┏━ ACCOUNTS ━"
       When I press "Tab"
-      Then I see "╭─ ACTIVITY ◂"
+      Then I see "┏━ ACTIVITY ━"
       When I press "Tab"
-      Then I see "╭─ ACCOUNTS ◂"
+      Then I see "┏━ ACCOUNTS ━"
       When I press "Shift+Tab"
-      Then I see "╭─ ACTIVITY ◂"
+      Then I see "┏━ ACTIVITY ━"
 
     Scenario: the arrows scroll the focused read-only panel
       When I press "Tab"
@@ -308,5 +308,5 @@ Feature: Dashboard
       And the status bar does not show "hidden"
 
     Scenario: panel titles are inset two cells
-      Then the top border of the "ACCOUNTS" panel reads "╭─ ACCOUNTS"
+      Then the top border of the "ACCOUNTS" panel reads "┏━ ACCOUNTS"
       And panel borders use rounded box-drawing characters

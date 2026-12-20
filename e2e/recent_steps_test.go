@@ -48,7 +48,7 @@ func (w *world) listPanel(title string) ([]recentRow, error) {
 	if err != nil {
 		return nil, err
 	}
-	lines := s.screenLines()
+	lines := s.panelLines()
 	var rows []recentRow
 	left, inside := 0, false
 	for y, line := range lines {

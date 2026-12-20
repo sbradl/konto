@@ -266,13 +266,13 @@ func (m Model) offset() int {
 	return min(offset, lastOffset(m.rowCount(), m.capacity()))
 }
 
-// title is the panel's title, marked when the panel has the focus.
-func (m Model) title(focus panel, title string) string {
-	if m.focused() == focus {
-		return title + " ◂"
+// panel draws one of the focusable panels: in heavy lines when it has the focus.
+func (m Model) panel(which panel) func(title string, w, h int, body string) string {
+	if m.focused() == which {
+		return layout.FocusedPanel
 	}
 
-	return title
+	return layout.Panel
 }
 
 // Selected is the account under the cursor; false when the panel is empty.
@@ -343,7 +343,7 @@ func (m Model) activityPanel() string {
 		rows[0] = layout.More(offset + 1)
 	}
 
-	return layout.Panel(m.title(activityPanel, "ACTIVITY"), m.width, m.activityHeight(), strings.Join(rows, "\n"))
+	return m.panel(activityPanel)("ACTIVITY", m.width, m.activityHeight(), strings.Join(rows, "\n"))
 }
 
 // activityLines draws Activity's rows first up to end, the columns sized to every entry so they keep their
@@ -528,7 +528,7 @@ func (m Model) accountsPanel() string {
 		rows[i] = accountLine(account, inner, m.cursor.Offset+i == m.cursor.Row)
 	}
 
-	return layout.Panel(m.title(accountsPanel, "ACCOUNTS"), width, m.accountsHeight(), strings.Join(rows, "\n"))
+	return m.panel(accountsPanel)("ACCOUNTS", width, m.accountsHeight(), strings.Join(rows, "\n"))
 }
 
 // accountLine is one account: source glyph, name, right-aligned balance.
