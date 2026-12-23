@@ -588,7 +588,7 @@ func (f *failingRules) ReadFile(path string) ([]byte, error) {
 
 func TestRecordsSkipLinesThatAreNoBookings(t *testing.T) {
 	lines := []string{
-		"junk;1;2;3;4", "Buchungstag;Wert", "short;line", "xx.1.2026;;A;B;C", "", "Kontostand;30.9.2026;;;1;EUR",
+		"junk;1;2;3;4", "1.8.2026;1.8.2026;Umbuchung;Vorher;Vorher", "Buchungstag;Wert", "short;line", "xx.1.2026;;A;B;C", "", "Kontostand;30.9.2026;;;1;EUR",
 		"1.9.2026;1.9.2026;Umbuchung;Sparen;Sparen",
 	}
 

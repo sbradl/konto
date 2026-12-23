@@ -375,9 +375,23 @@ func TestTheCarryMovesNoWatermarkAndIsNoBooking(t *testing.T) {
 	}
 }
 
+func TestACarryOnTheWatermarkDayMatchesNoRow(t *testing.T) {
+	ledger := sept()
+	carry := journalTxn("2026-09-26", "opening balance", -50000)
+	carry.Comment, carry.Tags = domain.CarryTag, map[string]string{domain.KontoTag: "carry"}
+	ledger.Transactions = append(ledger.Transactions, carry)
+
+	staged, _, _ := open(t, "DE89370400440532013000", ledger, converted("2026-09-26", "opening balance", "", -50000, "", ""))
+
+	if len(staged.Rows) != 1 || len(staged.Skipped) != 0 {
+		t.Errorf("rows = %d, skipped = %d; want the row new", len(staged.Rows), len(staged.Skipped))
+	}
+}
+
 func TestBrowseListsFoldersThenCsvFilesAndNothingElse(t *testing.T) {
+	// folders already in order, files reversed: a sort that keeps or reverses either group fails
 	files := fakeFiles{entries: map[string][]domain.FileEntry{"/dl": {
-		{Name: "sept.csv"}, {Name: "notes.txt"}, {Name: "subdir", IsDir: true}, {Name: "report.pdf"}, {Name: "ALL.CSV"}, {Name: "a-dir", IsDir: true},
+		{Name: "a-dir", IsDir: true}, {Name: "sept.csv"}, {Name: "notes.txt"}, {Name: "subdir", IsDir: true}, {Name: "report.pdf"}, {Name: "ALL.CSV"},
 	}}}
 
 	got, err := service(files, &fakeConverter{}).Browse("/dl")

@@ -113,7 +113,8 @@ func (f File) yearsOnDisk() []int {
 	paths, _ := filepath.Glob(pattern) // only a bad pattern errs
 	years := make([]int, 0, len(paths))
 	for _, path := range paths {
-		if year, err := strconv.Atoi(strings.TrimSuffix(filepath.Base(path), ".journal")); err == nil && isFile(path) {
+		if isFile(path) {
+			year, _ := strconv.Atoi(strings.TrimSuffix(filepath.Base(path), ".journal")) // the glob has four digits
 			years = append(years, year)
 		}
 	}

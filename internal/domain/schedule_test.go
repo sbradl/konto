@@ -159,8 +159,8 @@ func TestABookingInTheSameCategoryWithTheSameAmountNearTheDueDateCoversAnOccurre
 		Past: []Transaction{rentOn("2026-08-01"), rentOn("2026-09-01")},
 		Transactions: []Transaction{
 			booked("2026-07-25", posting("expenses:rent", 90000), posting("assets:cash", -90000)),     // a week early
-			booked("2026-08-20", posting("expenses:rent", 80000), posting("assets:checking", -80000)), // other amount
-			booked("2026-08-21", posting("expenses:food", 90000), posting("assets:checking", -90000)), // other category
+			booked("2026-08-26", posting("expenses:rent", 80000), posting("assets:checking", -80000)), // other amount
+			booked("2026-08-27", posting("expenses:food", 90000), posting("assets:checking", -90000)), // other category
 			booked("2026-08-24", posting("expenses:rent", 90000), posting("assets:checking", -90000)), // too early for 09-01
 		},
 	}
