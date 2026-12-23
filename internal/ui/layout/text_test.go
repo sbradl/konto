@@ -3,6 +3,7 @@ package layout
 import (
 	"testing"
 
+	"github.com/sbradl/konto/internal/domain"
 	"github.com/sbradl/konto/internal/ui/uitest"
 )
 
@@ -30,6 +31,16 @@ func TestAlignRightPadsOnTheLeftAndNeverCuts(t *testing.T) {
 	} {
 		if got := AlignRight(tc.text, tc.width); got != tc.want {
 			t.Errorf("AlignRight(%q, %d) = %q, want %q", tc.text, tc.width, got, tc.want)
+		}
+	}
+}
+
+func TestSignedPutsAPlusOnlyInFrontOfAnAmountAboveZero(t *testing.T) {
+	for mantissa, plus := range map[int64]string{500: "+", 0: "", -500: ""} {
+		amount := domain.MultiAmount{{Commodity: "EUR", Mantissa: mantissa, Places: 2, Style: domain.DefaultAmount("EUR").Style}}
+
+		if got, want := Signed(amount), plus+amount.Format(); got != want {
+			t.Errorf("Signed(%d) = %q, want %q", mantissa, got, want)
 		}
 	}
 }

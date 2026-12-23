@@ -104,6 +104,14 @@ func TestEscClosesTheDialogAndChangesNothing(t *testing.T) {
 	}
 }
 
+func TestEscInThePickerForOneRowGoesBackToTheRows(t *testing.T) {
+	m := keys(onRow(categorising(), 2), "down", "down", "enter")
+
+	if m = keys(m, "esc"); m.mode != modeRows {
+		t.Errorf("mode = %v, want the rows", m.mode)
+	}
+}
+
 func TestChoicesAreMovedWithTheArrowKeysAndClamped(t *testing.T) {
 	m := keys(onRow(categorising(), 1), "down", "down", "down", "down", "up")
 	if m.dlg.cursor.Row != 2 {

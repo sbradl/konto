@@ -316,7 +316,7 @@ func (m Model) fit() fitting {
 func (m Model) HiddenPanels() int {
 	fit, hidden := m.fit(), 0
 	if !fit.cards {
-		hidden += cardCount
+		hidden = cardCount
 	}
 
 	if !fit.activity {

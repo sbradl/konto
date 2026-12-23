@@ -251,6 +251,14 @@ func TestCtrlCWhileADialogIsOpenAsksBeforeDiscardingTheStagedImport(t *testing.T
 	}
 }
 
+func TestTheDiscardQuestionOverADialogTakesTheAnswer(t *testing.T) {
+	asked, _ := categorisingModel(t).Update(tea.KeyPressMsg{Code: 'c', Mod: tea.ModCtrl})
+
+	_, cmd := press(asked.(Model), "y")
+
+	quitCommand(t, cmd)
+}
+
 func TestEscClosesTheDialogAndViewKeysWorkAgain(t *testing.T) {
 	model := pressEsc(categorisingModel(t))
 	if model.capturing() {

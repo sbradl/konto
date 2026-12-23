@@ -84,8 +84,8 @@ func (m Model) planImport() Model {
 
 // reopen reads the staged export again against the reloaded journal, so what is skipped follows the journal.
 func (m Model) reopen(loaded ledgerLoadedMsg) tea.Cmd {
-	staged, ok := m.imports.Staged()
-	if !ok || m.importer == nil || loaded.err != nil || staged.Path == "" {
+	staged, _ := m.imports.Staged() // no path when nothing is staged
+	if loaded.err != nil || staged.Path == "" {
 		return nil
 	}
 
@@ -100,8 +100,8 @@ func (m Model) reopen(loaded ledgerLoadedMsg) tea.Cmd {
 // after the import was written or replaced is dropped, and one that cannot be read leaves the import as it
 // was, with the error flagged.
 func (m Model) onReopened(opened openedMsg) Model {
-	current, ok := m.imports.Staged()
-	stillStaged := ok && current.Path == opened.earlier.Path
+	current, _ := m.imports.Staged() // no path when nothing is staged; the export read again always has one
+	stillStaged := current.Path == opened.earlier.Path
 	switch {
 	case !stillStaged:
 	case opened.err != nil:

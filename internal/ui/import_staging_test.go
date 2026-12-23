@@ -118,6 +118,16 @@ func TestAStagedImportOfUnknownPathIsNotReadAgain(t *testing.T) {
 	}
 }
 
+func TestAFailedReloadDoesNotReadTheStagedExportAgain(t *testing.T) {
+	model := stagedModel(t, listing())
+
+	_, cmd := model.Update(ledgerLoadedMsg{load: model.loads, err: errors.New("hledger exploded")})
+
+	if cmd != nil {
+		t.Error("the staged export is read again against a journal that did not load")
+	}
+}
+
 func TestAFailedRereadKeepsTheStagedImportAndFlagsTheError(t *testing.T) {
 	importer := listing()
 	importer.err = errors.New("gone")

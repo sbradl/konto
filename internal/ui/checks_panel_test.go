@@ -202,6 +202,15 @@ func TestOtherKeysDoNothingInTheChecksPanel(t *testing.T) {
 	}
 }
 
+func TestOnlyEnterOpensTheSelectedIssueInTheEditor(t *testing.T) {
+	var calls []editorCall
+	model, _ := press(withRun(t, &calls, issue(domain.SeverityWarn, "accounts", "/data/main.journal", 10)), "!")
+
+	if _, cmd := pressCode(model, tea.KeyDown); cmd != nil || len(calls) != 0 {
+		t.Errorf("cmd = %v, calls = %v; want nothing", cmd, calls)
+	}
+}
+
 func TestArrowsDoNothingInTheKeysPopup(t *testing.T) {
 	model, _ := press(withRun(t, nil, issue(domain.SeverityWarn, "one", "", 0)), "?")
 

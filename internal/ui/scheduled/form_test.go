@@ -375,6 +375,21 @@ func TestEnterWithAnAccountAlreadyChosenSavesInsteadOfPickingAgain(t *testing.T)
 	}
 }
 
+func TestEnterOnAChosenAccountPicksAgainOnceTypedOrMoved(t *testing.T) {
+	m, _ := pressed(opened(), "tab", "tab", "tab", "tab", "tab", "tab")
+	m = typed(m, "checking")
+	m, _ = pressed(m, "enter", "shift+tab")
+	browsed, _ := pressed(m, "down", "down")
+
+	for name, form := range map[string]Model{"typed": typed(m, "wallet"), "moved": browsed} {
+		picked, action := pressed(form, "enter")
+
+		if view := screen(picked); action != nil || !strings.Contains(view, "from account        assets:wallet") {
+			t.Errorf("%s: action = %+v, want the wallet picked; view:\n%s", name, action, view)
+		}
+	}
+}
+
 func TestEnterAndCtrlSAskTheRootToSaveWhatTheFormHolds(t *testing.T) {
 	m := typed(opened(), "2026-10-15")
 	m, _ = pressed(m, "tab", "tab", "tab")

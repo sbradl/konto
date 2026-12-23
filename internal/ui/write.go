@@ -82,7 +82,7 @@ func (m Model) apply(pending pendingWrite) writtenMsg {
 		return writtenMsg{err: err}
 	}
 
-	if pending.verify && m.verifier != nil {
+	if pending.verify {
 		if err := m.verifier.Verify(ctx, changeset); err != nil {
 			return writtenMsg{err: err}
 		}
