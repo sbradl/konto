@@ -3,7 +3,7 @@ go            = "1.27.5"
 golangci-lint = "2.16.0"
 gotestsum     = "1.13.0"
 hledger       = "2.0"      # hard runtime dep, spec requires >= 1.32; startup preflight also checks
-"go:github.com/go-gremlins/gremlins/cmd/gremlins" = "0.10.1"
+"go:github.com/go-gremlins/gremlins/cmd/gremlins" = "0.10.2"
 "go:golang.org/x/vuln/cmd/govulncheck" = "1.11.0"
 gitleaks      = "8.30.1"
 trivy         = "0.77.0"
