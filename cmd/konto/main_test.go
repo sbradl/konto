@@ -159,7 +159,7 @@ func TestResolveConfigUsesHomeDirectory(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
-	if want := "/home/alex/.hledger.journal"; cfg.JournalPath != want {
+	if want := "/home/alex/Documents/konto/main.journal"; cfg.JournalPath != want {
 		t.Errorf("JournalPath = %q, want %q", cfg.JournalPath, want)
 	}
 }

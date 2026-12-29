@@ -586,7 +586,9 @@ setting was either fixed or moved into the journal as an `account`-directive tag
 
 ### 7.1 Journal path (`internal/config`)
 
-Order: `--file` flag → `$LEDGER_FILE` → `~/.hledger.journal`.
+Order: `--file` flag → `$LEDGER_FILE` → `~/Documents/konto/main.journal`
+(visible, in a folder of its own for the year files and `categories.rules`; not hledger's hidden
+`~/.hledger.journal`).
 Resolve to an **absolute path at startup**; every hledger call names the journal explicitly:
 `-f <path>` for a single file, or `-f -` with standard input `include`-ing each file of the
 window (ADR 0013). Nothing resolves to an existing file → first-run screen (§4.5).

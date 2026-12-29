@@ -26,7 +26,7 @@ func (w *world) sourcePath(source string) string {
 	case sourceEnv:
 		return filepath.Join(w.dir, "env.journal")
 	default:
-		return filepath.Join(w.home, ".hledger.journal")
+		return filepath.Join(w.home, "Documents", "konto", "main.journal")
 	}
 }
 
@@ -46,10 +46,20 @@ func (w *world) startWithSources(invocation string) error {
 	return w.start(args...)
 }
 
+// writeSource writes a journal at the source's path, its directory included.
+func (w *world) writeSource(source string) error {
+	path := w.sourcePath(source)
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+
+	return os.WriteFile(path, []byte("; "+source+"\n"), 0o644)
+}
+
 func registerJournalPathSteps(sc *godog.ScenarioContext, w *world) {
 	step(sc, `^journals exist at (.+)$`, func(sources string) error {
 		for source := range strings.SplitSeq(sources, ", ") {
-			if err := os.WriteFile(w.sourcePath(source), []byte("; "+source+"\n"), 0o644); err != nil {
+			if err := w.writeSource(source); err != nil {
 				return err
 			}
 		}

@@ -84,7 +84,7 @@ konto uses the first journal path that it finds in this sequence:
 
 1. The `--file` option, for example `konto --file ~/finance/main.journal`.
 2. The `LEDGER_FILE` environment variable.
-3. The file `~/.hledger.journal`.
+3. The file `~/Documents/konto/main.journal`.
 
 If the journal does not exist, konto asks you to create it. konto then writes a new journal
 and an empty `categories.rules` file in the same directory.

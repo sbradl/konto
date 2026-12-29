@@ -43,7 +43,7 @@ func Resolve(args []string, env Environment) (Config, error) {
 	return Config{JournalPath: followLinks(journalPath(*file, env)), Home: env.Home}, nil
 }
 
-// journalPath is --file, else $LEDGER_FILE, else ~/.hledger.journal, always absolute.
+// journalPath is --file, else $LEDGER_FILE, else ~/Documents/konto/main.journal, always absolute.
 func journalPath(flagged string, env Environment) string {
 	for _, path := range []string{flagged, env.Getenv("LEDGER_FILE")} {
 		if path != "" {
@@ -51,7 +51,7 @@ func journalPath(flagged string, env Environment) string {
 		}
 	}
 
-	return filepath.Join(env.Home, ".hledger.journal")
+	return filepath.Join(env.Home, "Documents", "konto", "main.journal")
 }
 
 // expandHome puts the home directory in place of a leading ~ or ~/, as the shell would; ~user is left alone.

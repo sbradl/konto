@@ -26,11 +26,11 @@ func mustResolve(t *testing.T, args []string, vars map[string]string) Config {
 	return cfg
 }
 
-// With nothing set, the journal is ~/.hledger.journal.
-func TestJournalDefaultsToHomeHledgerJournal(t *testing.T) {
+// With nothing set, the journal is ~/Documents/konto/main.journal.
+func TestJournalDefaultsToDocuments(t *testing.T) {
 	cfg := mustResolve(t, nil, nil)
 
-	if want := "/home/alex/.hledger.journal"; cfg.JournalPath != want {
+	if want := "/home/alex/Documents/konto/main.journal"; cfg.JournalPath != want {
 		t.Errorf("JournalPath = %q, want %q", cfg.JournalPath, want)
 	}
 }
@@ -48,7 +48,7 @@ func TestLedgerFileEnvBeatsDefault(t *testing.T) {
 func TestEmptyLedgerFileEnvIsIgnored(t *testing.T) {
 	cfg := mustResolve(t, nil, map[string]string{"LEDGER_FILE": ""})
 
-	if want := "/home/alex/.hledger.journal"; cfg.JournalPath != want {
+	if want := "/home/alex/Documents/konto/main.journal"; cfg.JournalPath != want {
 		t.Errorf("JournalPath = %q, want %q", cfg.JournalPath, want)
 	}
 }
