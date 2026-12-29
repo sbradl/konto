@@ -38,18 +38,18 @@ Once per batch, at the boundary, with the suite green:
 
 A review that finds nothing → say so in the report and open no refactor. Do not invent one.
 
-## The mutation pass
+## Mutation survivors
 
-Once per batch, alongside the refactor pass, with the suite green: run mutation testing scoped to the batch's changed files (`MUTATE_FILES="<paths>" mise run mutation`). Never leave a survivor unexplained.
+Do not run mutation testing in the loop: it is too slow locally, and CI runs it over the whole module every night. When the user brings survivors from that run, never leave one unexplained.
 
-A survivor in code this batch wrote is a loop failure, and fixing it means fixing what the loop should have done — not bolting on a test:
+A survivor in code the loop wrote is a loop failure, and fixing it means fixing what the loop should have done — not bolting on a test:
 
 - **Green over-coded.** The mutated construct — a branch, a guard, a comparison edge — was never forced by a failing assertion. Revert it; confirm the suite stays green without it. (Green's step-3 audit is meant to catch this before commit.)
 - **A slice was skipped.** A boundary's other side, a faked value never triangulated. Add the red that should have existed, watch it fail for the right reason, then green it — the normal lap, run late.
 
-Only a survivor in code that predates this batch gets a characterization test written on the spot, or an explicit note that the gap is pre-existing (say so in the report; do not touch code outside the batch to close it). A characterization test over this batch's own fresh code just pins whatever it happens to do, bugs included.
+Only a survivor in code that predates the loop gets a characterization test written on the spot, or an explicit note that the gap is pre-existing (say so in the report; do not touch code outside the loop's work to close it). A characterization test over the loop's own fresh code just pins whatever it happens to do, bugs included.
 
-Two traps this catches that review alone won't:
+Two traps that leave survivors and that review alone won't catch, so close them during the loop:
 
 - A correctness fix applied mid-batch outside red/green — a masking check, a guard added because it was "obviously needed" — has no test proving it. Mutation testing is often the only thing that notices. Give it a slice like anything else.
 - A slice that mirrors an existing tested feature needs that feature's whole test list, not just its happy path — the existing feature's own default/unselected-state test is the one most often skipped for the new twin.
@@ -60,7 +60,7 @@ The handoff is an **artifact, not a summary**. A prose summary of red's work smu
 
 ## Done
 
-Stop at a batch boundary once nothing in the user's stated requirement is left unbuilt. By then the full suite passes and `git log` since the base shows a checkpoint commit per phase and, per batch, a refactor-pass commit or a logged "review clean", plus a mutation pass with every survivor resolved or explicitly logged as pre-existing.
+Stop at a batch boundary once nothing in the user's stated requirement is left unbuilt. By then the full suite passes and `git log` since the base shows a checkpoint commit per phase and, per batch, a refactor-pass commit or a logged "review clean".
 
 ## Squash
 
