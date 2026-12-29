@@ -234,7 +234,7 @@ mise tasks        # list all tasks
 | `mise run security` | govulncheck, gitleaks, trivy (also licenses) and opengrep. |
 | `mise run demo` | Starts konto on a copy of the demo ledger. |
 | `mise run screenshots` | Makes the README screenshots again from the demo ledger. |
-| `mise run qa` | All the steps that CI runs. |
+| `mise run qa` | All the steps that CI runs on a push. Mutation tests run only in CI. |
 
 Run one test:
 

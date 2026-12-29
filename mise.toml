@@ -186,6 +186,7 @@ scripts/unleash.sh $opts --arithmetic-base=false --invert-negatives=false \
 description = "Fast gate: build, vet, lint (Clean Code), archtest + unit tests with 100% coverage"
 depends = ["build", "vet", "lint", "cover:check"]
 
+# No mutation testing here: it takes too long locally (user directive). CI runs it, whole module, every night.
 [tasks.qa]
-description = "Everything CI runs on a pull request, locally (mutation:diff needs a main branch)"
-depends = ["tidy", "check", "security", "test:integration", "test:e2e", "mutation:diff"]
+description = "Everything CI runs on a push, locally (mutation testing is left to CI)"
+depends = ["tidy", "check", "security", "test:integration", "test:e2e"]

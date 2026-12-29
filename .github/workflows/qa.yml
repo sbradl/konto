@@ -1,5 +1,5 @@
 # The full QA process. Every job calls a mise task, so CI and `mise run qa`
-# locally run the same thing; thresholds live in mise.toml / .golangci.yml.
+# locally run the same thing (except mutation testing, CI only); thresholds live in mise.toml / .golangci.yml.
 name: QA
 
 on:

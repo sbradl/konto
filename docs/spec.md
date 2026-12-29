@@ -677,8 +677,8 @@ bar at fixed sizes only, not whole views during active development.
 - `gofmt` / standard Go idioms; match surrounding code.
 - CI: `.github/workflows/qa.yml` — jobs `check` (tidy + build/vet/lint/archtest/unit
   tests at 100% coverage), `vuln` (govulncheck), `integration`, `e2e`, `mutation-diff` on pull
-  requests, full `mutation` nightly. Each job is one mise task; `mise run qa` runs the PR set
-  locally.
+  requests, full `mutation` nightly. Each job is one mise task; `mise run qa` runs the
+  push set locally, without mutation testing (too slow; left to CI).
 
 ---
 
