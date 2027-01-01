@@ -7,7 +7,7 @@ require (
 	charm.land/cvt v1.1.0
 	charm.land/lipgloss/v2 v2.1.2
 	github.com/charmbracelet/x/ansi v0.12.4
-	github.com/creack/pty v1.1.24
+	github.com/creack/pty v1.1.25
 	github.com/cucumber/godog v0.16.0
 )
 
